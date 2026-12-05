@@ -111,6 +111,12 @@ interface SnowReportRow {
                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/40 hover:bg-cyan-500/25 text-xs font-bold text-cyan-200 shrink-0 whitespace-nowrap">
                 <span>📅 Calendario Histórico &amp; Timeline</span>
               </a>
+              <a
+                routerLink="/comunidad"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-xs font-black text-white shadow-lg shadow-pink-500/25 shrink-0 whitespace-nowrap">
+                <span>💘 Comunidad &amp; Ski Tinder</span>
+                <span>→</span>
+              </a>
             </div>
           </div>
 
@@ -240,6 +246,31 @@ interface SnowReportRow {
               </svg>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- BANNER DESTACADO: COMUNIDAD SKI TINDER & QUEDADAS -->
+      <section class="rounded-3xl border border-pink-500/35 bg-gradient-to-r from-slate-900 via-rose-950/35 to-slate-900 p-5 sm:p-6 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge badge-sm bg-gradient-to-r from-pink-500 to-rose-500 text-white border-0 font-extrabold">
+              💘 NUEVO · RED SOCIAL DE ESQUIADORES
+            </span>
+            <span class="badge badge-xs badge-info font-mono">Acceso con Google</span>
+          </div>
+          <h2 class="text-lg sm:text-2xl font-black text-white">
+            Comunidad Ski Tinder: Conoce Gente, Puntos de Encuentro y Esquiadas en Grupo
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Crea tu perfil con fotos y vídeos, publica en el calendario qué día/hora y en qué punto exacto estarás en pistas, organiza anuncios grupales, haz Swipe Right sin esperar Match y chatea 1 a 1 o en grupo.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <a
+            routerLink="/comunidad"
+            class="btn btn-md bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-white border-0 font-black shadow-lg shadow-pink-500/25 whitespace-nowrap">
+            💘 Entrar a Comunidad
+          </a>
         </div>
       </section>
 

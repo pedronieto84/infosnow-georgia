@@ -318,6 +318,13 @@ function buildBackgroundSnowflakes(count = 44): BackgroundSnowflake[] {
                 {{ weather.weatherByResort()[r.slug].currentTempBaseC }}°C
               </span>
             </a>
+            <a
+              routerLink="/comunidad"
+              routerLinkActive="bg-pink-500/25 border-pink-400/60 text-pink-200"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-pink-500/15 border border-pink-500/40 text-pink-200 hover:bg-pink-500/25 transition-all shrink-0 whitespace-nowrap ml-auto">
+              <span>💘</span>
+              <span>Comunidad Ski Tinder</span>
+            </a>
           </div>
         </div>
 
@@ -375,6 +382,9 @@ function buildBackgroundSnowflakes(count = 44): BackgroundSnowflake[] {
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               <span>Meteo Open-Meteo 24h en vivo</span>
             </span>
+            <a routerLink="/comunidad" class="text-pink-300 hover:underline font-semibold">
+              💘 Comunidad Ski Tinder
+            </a>
             <a *ngIf="auth.isAdmin()" routerLink="/admin" class="text-amber-300 hover:underline font-semibold">
               Acceso Administrador
             </a>
