@@ -141,6 +141,13 @@ function buildBackgroundSnowflakes(count = 44): BackgroundSnowflake[] {
                 Parte de Nieve
               </a>
 
+              <a
+                routerLink="/comunidad"
+                routerLinkActive="ring-2 ring-pink-300"
+                class="px-3 py-1 rounded-lg text-xs font-black bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 !text-white shadow-md shadow-pink-500/25 transition-all whitespace-nowrap">
+                💘 COMUNIDAD SKI TINDER
+              </a>
+
               <!-- Resorts Quick Dropdown -->
               <div class="relative" (mouseenter)="resortsMenuOpen.set(true)" (mouseleave)="resortsMenuOpen.set(false)">
                 <button
@@ -204,12 +211,6 @@ function buildBackgroundSnowflakes(count = 44): BackgroundSnowflake[] {
                 Opiniones
               </a>
               <a
-                routerLink="/comunidad"
-                routerLinkActive="bg-pink-500/20 text-pink-300 border-pink-400/50"
-                class="px-2.5 py-1 rounded-lg text-xs font-extrabold border border-pink-500/30 bg-pink-500/10 text-pink-300 hover:bg-pink-500/20 transition-all whitespace-nowrap">
-                💘 Comunidad
-              </a>
-              <a
                 *ngIf="auth.isAdmin()"
                 routerLink="/admin"
                 routerLinkActive="bg-amber-500/20 text-amber-300 border-amber-400/50"
@@ -218,8 +219,15 @@ function buildBackgroundSnowflakes(count = 44): BackgroundSnowflake[] {
               </a>
             </nav>
 
-            <!-- Top-Right Theme Toggle + Login / Auth Button + Admin Mock Button + Mobile Menu -->
+            <!-- Top-Right Comunidad CTA + Theme Toggle + Login / Auth Button + Admin Mock Button + Mobile Menu -->
             <div class="flex items-center gap-2 shrink-0">
+              <a
+                routerLink="/comunidad"
+                class="btn btn-sm bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 !text-white font-black border-0 shadow-lg shadow-pink-500/25 shrink-0 whitespace-nowrap">
+                <span>💘</span>
+                <span>Comunidad</span>
+              </a>
+
               <button
                 type="button"
                 (click)="theme.toggleTheme()"

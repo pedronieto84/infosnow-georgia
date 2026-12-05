@@ -48,7 +48,32 @@ interface SnowReportRow {
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink, BaseChartDirective, DataOriginInfoComponent],
   template: `
-    <div class="space-y-7">
+    <div class="space-y-6">
+      <!-- 0. BANNER PRINCIPAL ARRIBA DEL TODO: COMUNIDAD SKI TINDER & QUEDADAS -->
+      <section class="rounded-3xl border border-pink-500/45 bg-gradient-to-r from-slate-900 via-rose-950/45 to-slate-900 p-4 sm:p-5 shadow-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1 max-w-4xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge badge-sm bg-gradient-to-r from-pink-500 to-rose-500 text-white border-0 font-black">
+              💘 NUEVO · RED SOCIAL DE ESQUIADORES
+            </span>
+            <span class="badge badge-xs badge-info font-mono">Acceso con Google</span>
+          </div>
+          <h2 class="text-base sm:text-xl font-black text-white">
+            Comunidad Ski Tinder: Conoce Esquiadores, Puntos de Encuentro y Quedadas en Grupo
+          </h2>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Crea tu perfil con fotos y vídeos, publica día/hora y punto exacto de encuentro en el calendario, organiza anuncios grupales, haz Swipe Right sin esperar Match y chatea 1 a 1 o en grupo.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <a
+            routerLink="/comunidad"
+            class="btn btn-md bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 !text-white border-0 font-black shadow-lg shadow-pink-500/30 whitespace-nowrap">
+            💘 Entrar a Comunidad →
+          </a>
+        </div>
+      </section>
+
       <!-- 1. HERO: MAPA VECTORIAL INTERACTIVO DE GEORGIA + TELECABINA ANIMADA SVG -->
       <section class="relative rounded-3xl border border-sky-500/25 bg-gradient-to-br from-slate-900 via-slate-950 to-sky-950/60 overflow-hidden shadow-2xl">
         <!-- Falling SVG snow animation -->
@@ -246,31 +271,6 @@ interface SnowReportRow {
               </svg>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- BANNER DESTACADO: COMUNIDAD SKI TINDER & QUEDADAS -->
-      <section class="rounded-3xl border border-pink-500/35 bg-gradient-to-r from-slate-900 via-rose-950/35 to-slate-900 p-5 sm:p-6 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="space-y-1.5 max-w-3xl">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="badge badge-sm bg-gradient-to-r from-pink-500 to-rose-500 text-white border-0 font-extrabold">
-              💘 NUEVO · RED SOCIAL DE ESQUIADORES
-            </span>
-            <span class="badge badge-xs badge-info font-mono">Acceso con Google</span>
-          </div>
-          <h2 class="text-lg sm:text-2xl font-black text-white">
-            Comunidad Ski Tinder: Conoce Gente, Puntos de Encuentro y Esquiadas en Grupo
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Crea tu perfil con fotos y vídeos, publica en el calendario qué día/hora y en qué punto exacto estarás en pistas, organiza anuncios grupales, haz Swipe Right sin esperar Match y chatea 1 a 1 o en grupo.
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <a
-            routerLink="/comunidad"
-            class="btn btn-md bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 text-white border-0 font-black shadow-lg shadow-pink-500/25 whitespace-nowrap">
-            💘 Entrar a Comunidad
-          </a>
         </div>
       </section>
 
