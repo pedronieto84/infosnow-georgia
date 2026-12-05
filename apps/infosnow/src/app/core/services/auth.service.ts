@@ -19,10 +19,8 @@ export interface InfoSnowUser {
   email: string;
   displayName: string;
   photoURL?: string;
-  provider: 'firebase' | 'demo-local';
+  provider: 'firebase';
 }
-
-const DEMO_SESSION_KEY = 'infosnow_demo_auth_user_v1';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -41,7 +39,6 @@ export class AuthService {
   );
 
   constructor() {
-    this.restoreDemoUserIfPresent();
     onAuthStateChanged(this.fb.auth, (fbUser: User | null) => {
       if (fbUser) {
         const mapped: InfoSnowUser = {
@@ -52,32 +49,11 @@ export class AuthService {
           provider: 'firebase',
         };
         this.currentUser.set(mapped);
-        try {
-          sessionStorage.removeItem(DEMO_SESSION_KEY);
-        } catch {
-          // ignore storage restrictions
-        }
       } else {
-        // Keep demo-local session if active
-        const current = this.currentUser();
-        if (current?.provider === 'firebase') {
-          this.currentUser.set(null);
-        }
+        this.currentUser.set(null);
       }
       this.authReady.set(true);
     });
-  }
-
-  private restoreDemoUserIfPresent(): void {
-    if (typeof sessionStorage === 'undefined') return;
-    try {
-      const raw = sessionStorage.getItem(DEMO_SESSION_KEY);
-      if (raw) {
-        this.currentUser.set(JSON.parse(raw) as InfoSnowUser);
-      }
-    } catch {
-      // ignore
-    }
   }
 
   public openLoginModal(): void {
@@ -109,7 +85,7 @@ export class AuthService {
       const msg = err instanceof Error ? err.message : String(err);
       if (msg.includes('unauthorized-domain') || msg.includes('operation-not-supported') || msg.includes('popup')) {
         this.authError.set(
-          'Dominio local o método Google aún no autorizado en Firebase Console. Puedes usar Email/Contraseña o el acceso directo local de demostración abajo.'
+          'El inicio de sesión con Google no está disponible en este dominio. Por favor, inicia sesión con tu correo electrónico y contraseña.'
         );
       } else {
         this.authError.set(`Error al iniciar sesión con Google: ${msg}`);
@@ -172,26 +148,6 @@ export class AuthService {
     }
   }
 
-  /**
-   * Permite validar instantáneamente el flujo de Admin o Usuario Esquiador cuando Firebase Auth
-   * aún no tiene habilitado el dominio localhost o el proveedor en Console.
-   */
-  public loginLocalProfile(email: string, displayName: string): void {
-    const cleanEmail = email.trim().toLowerCase();
-    const user: InfoSnowUser = {
-      uid: `local-${cleanEmail.replace(/[^a-z0-9]/g, '-')}`,
-      email: cleanEmail,
-      displayName: displayName.trim() || cleanEmail.split('@')[0],
-      provider: 'demo-local',
-    };
-    try {
-      sessionStorage.setItem(DEMO_SESSION_KEY, JSON.stringify(user));
-    } catch {
-      // ignore
-    }
-    this.handlePostLogin(user);
-  }
-
   private handlePostLogin(user: InfoSnowUser): void {
     this.currentUser.set(user);
     this.loginModalOpen.set(false);
@@ -206,12 +162,7 @@ export class AuthService {
     try {
       await signOut(this.fb.auth);
     } catch {
-      // ignore if demo session only
-    }
-    try {
-      sessionStorage.removeItem(DEMO_SESSION_KEY);
-    } catch {
-      // ignore
+      // ignore sign-out errors
     }
     this.currentUser.set(null);
     if (this.router.url.startsWith('/admin')) {

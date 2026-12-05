@@ -5,7 +5,7 @@ import { Chart, ChartConfiguration, ChartData, registerables } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
 import { PagePerformanceRow } from '../../core/models/resort.model';
 import { AnalyticsTrackerService } from '../../core/services/analytics-tracker.service';
-import { ADMIN_EMAIL, AuthService } from '../../core/services/auth.service';
+import { AuthService } from '../../core/services/auth.service';
 import { DataOriginInfoComponent } from '../../shared/components/data-origin-info.component';
 import { SortState, sortAndFilterRows, sortIndicator, toggleSortState } from '../../shared/utils/table-utils';
 
@@ -17,7 +17,7 @@ Chart.register(...registerables);
   imports: [CommonModule, FormsModule, BaseChartDirective, DataOriginInfoComponent],
   template: `
     <div class="space-y-6">
-      <!-- Gate: Solo accesible para pedro.nieto.sanchez@gmail.com -->
+      <!-- Gate: Acceso restringido a administradores -->
       <section
         *ngIf="!auth.isAdmin()"
         class="max-w-xl mx-auto rounded-3xl border border-amber-500/40 bg-slate-900/95 p-7 text-center space-y-4 shadow-2xl my-8">
@@ -27,7 +27,7 @@ Chart.register(...registerables);
         <h1 class="text-2xl font-black text-white">Panel de Administración Restringido</h1>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
           Esta sección muestra la analítica privada de usuarios diarios, páginas abiertas y tiempos de permanencia.
-          Solo está autorizada la cuenta <span class="font-mono text-amber-300 font-bold">{{ adminEmail }}</span>.
+          El acceso está restringido exclusivamente a cuentas de administrador autorizadas.
         </p>
 
         <div *ngIf="auth.currentUser()" class="rounded-xl bg-rose-500/15 border border-rose-500/35 p-3 text-xs text-rose-200">
@@ -47,7 +47,7 @@ Chart.register(...registerables);
         <section class="rounded-3xl border border-amber-500/35 bg-gradient-to-r from-slate-900 via-slate-950 to-amber-950/35 p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div class="flex items-center gap-2 mb-2 flex-wrap">
-              <span class="badge badge-warning badge-xs font-mono font-bold shrink-0 whitespace-nowrap">🛡️ ADMIN · {{ adminEmail }}</span>
+              <span class="badge badge-warning badge-xs font-mono font-bold shrink-0 whitespace-nowrap">🛡️ ADMIN · {{ auth.currentUser()?.email }}</span>
               <span
                 class="badge badge-xs font-mono font-bold shrink-0 whitespace-nowrap"
                 [ngClass]="tracker.firestoreSyncOk() ? 'badge-success' : 'badge-ghost border-slate-700 text-slate-300'">
@@ -337,7 +337,6 @@ Chart.register(...registerables);
 export class AdminComponent implements OnInit {
   public readonly auth = inject(AuthService);
   public readonly tracker = inject(AnalyticsTrackerService);
-  public readonly adminEmail = ADMIN_EMAIL;
 
   public dailyFilter = signal('');
   public dailySort = signal<SortState>({ column: 'date', direction: 'desc' });

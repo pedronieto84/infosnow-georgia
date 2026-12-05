@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ADMIN_EMAIL, AuthService } from '../../core/services/auth.service';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-login-modal',
@@ -23,7 +23,7 @@ import { ADMIN_EMAIL, AuthService } from '../../core/services/auth.service';
               <span>Acceso InfoSnow Georgia</span>
             </h3>
             <p class="text-[11px] text-slate-400 mt-0.5">
-              Autenticación Firebase · Admin o Comunidad de Esquiadores
+              Comunidad de Esquiadores · Valora pistas y comparte partes de nieve
             </p>
           </div>
           <button
@@ -121,35 +121,6 @@ import { ADMIN_EMAIL, AuthService } from '../../core/services/auth.service';
               {{ auth.authLoading() ? 'Conectando...' : (mode() === 'login' ? 'Entrar con Firebase Auth' : 'Registrar y Entrar') }}
             </button>
           </form>
-
-          <!-- Role info + Quick Access for local testing -->
-          <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-3 space-y-2">
-            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-              Reglas de acceso en InfoSnow
-            </div>
-            <ul class="text-[11px] text-slate-300 space-y-1 leading-snug">
-              <li>
-                • <span class="text-amber-300 font-mono">{{ adminEmail }}</span> → Redirige a <strong class="text-white">/admin</strong> con analítica diaria y tiempos por página.
-              </li>
-              <li>
-                • <span class="text-emerald-300 font-semibold">Cualquier otro usuario</span> → Habilita publicar opiniones con fecha/hora exacta en cada pista.
-              </li>
-            </ul>
-            <div class="pt-1.5 border-t border-slate-800 flex flex-wrap gap-2">
-              <button
-                type="button"
-                (click)="quickAdmin()"
-                class="btn btn-xs btn-outline btn-warning font-mono">
-                Demo Admin (Pedro)
-              </button>
-              <button
-                type="button"
-                (click)="quickSkier()"
-                class="btn btn-xs btn-outline btn-success font-mono">
-                Demo Esquiador (Opiniones)
-              </button>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -157,7 +128,6 @@ import { ADMIN_EMAIL, AuthService } from '../../core/services/auth.service';
 })
 export class LoginModalComponent {
   public readonly auth = inject(AuthService);
-  public readonly adminEmail = ADMIN_EMAIL;
 
   public mode = signal<'login' | 'register'>('login');
   public email = '';
@@ -170,13 +140,5 @@ export class LoginModalComponent {
     } else {
       await this.auth.registerWithEmail(this.email, this.password, this.displayName);
     }
-  }
-
-  public quickAdmin(): void {
-    this.auth.loginLocalProfile(ADMIN_EMAIL, 'Pedro Nieto (Admin)');
-  }
-
-  public quickSkier(): void {
-    this.auth.loginLocalProfile('esquiador.georgia@gmail.com', 'Luka Rider');
   }
 }

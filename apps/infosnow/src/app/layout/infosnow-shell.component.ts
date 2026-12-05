@@ -306,7 +306,7 @@ function buildBackgroundSnowflakes(count = 44): BackgroundSnowflake[] {
             <a routerLink="/webcams" (click)="mobileMenuOpen.set(false)" class="btn btn-sm btn-ghost justify-start border border-slate-800">📷 Webcams</a>
             <a routerLink="/videos" (click)="mobileMenuOpen.set(false)" class="btn btn-sm btn-ghost justify-start border border-slate-800">🎬 Vídeos</a>
             <a routerLink="/opiniones" (click)="mobileMenuOpen.set(false)" class="btn btn-sm btn-ghost justify-start border border-slate-800">💬 Opiniones</a>
-            <a routerLink="/admin" (click)="mobileMenuOpen.set(false)" class="btn btn-sm btn-outline btn-warning justify-start">🛡️ Admin</a>
+            <a *ngIf="auth.isAdmin()" routerLink="/admin" (click)="mobileMenuOpen.set(false)" class="btn btn-sm btn-outline btn-warning justify-start">🛡️ Admin</a>
           </div>
         </div>
       </header>
@@ -348,7 +348,7 @@ function buildBackgroundSnowflakes(count = 44): BackgroundSnowflake[] {
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
               <span>Meteo Open-Meteo 24h en vivo</span>
             </span>
-            <a routerLink="/admin" class="text-amber-300 hover:underline font-semibold">
+            <a *ngIf="auth.isAdmin()" routerLink="/admin" class="text-amber-300 hover:underline font-semibold">
               Acceso Administrador
             </a>
           </div>

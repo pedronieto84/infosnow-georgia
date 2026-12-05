@@ -51,7 +51,7 @@ import { SortState, sortAndFilterRows, sortIndicator, toggleSortState } from '..
 
           <div *ngIf="!auth.isAuthenticated()" class="rounded-xl bg-slate-950 border border-sky-500/35 p-4 space-y-3">
             <p class="text-xs text-slate-300 leading-relaxed">
-              Si inicias sesión con cualquier cuenta (distinta de Admin), se habilitará este formulario para valorar cualquier pista de las 5 estaciones y subir foto.
+              Inicia sesión con tu cuenta para habilitar este formulario, valorar cualquier pista de las 5 estaciones y subir fotos.
             </p>
             <button type="button" (click)="auth.openLoginModal()" class="btn btn-sm btn-info text-slate-950 font-bold w-full">
               Abrir Login Firebase
