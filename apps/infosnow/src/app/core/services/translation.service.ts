@@ -31,7 +31,139 @@ export const SUPPORTED_LANGUAGES: LanguageOption[] = [
 ];
 
 const LANG_STORAGE_KEY = 'infosnow_active_lang_v1';
+const MANUAL_LANG_STORAGE_KEY = 'infosnow_manual_lang_v1';
+const DETECTED_COUNTRY_STORAGE_KEY = 'infosnow_detected_country_v1';
 const CACHE_STORAGE_KEY = 'infosnow_i18n_cache_v1';
+
+/**
+ * Mapeo de código de país ISO 3166-1 alpha-2 al idioma soportado en la web.
+ * Cualquier país sin idioma específico configurado recae por defecto en inglés ('en').
+ */
+export const COUNTRY_TO_LANG_MAP: Record<string, SupportedLangCode> = {
+  // Georgiano
+  GE: 'ka',
+  // Español
+  ES: 'es',
+  AR: 'es',
+  MX: 'es',
+  CO: 'es',
+  CL: 'es',
+  PE: 'es',
+  UY: 'es',
+  PY: 'es',
+  BO: 'es',
+  EC: 'es',
+  VE: 'es',
+  CR: 'es',
+  PA: 'es',
+  GT: 'es',
+  HN: 'es',
+  SV: 'es',
+  NI: 'es',
+  DO: 'es',
+  CU: 'es',
+  PR: 'es',
+  GQ: 'es',
+  // Ruso
+  RU: 'ru',
+  BY: 'ru',
+  KZ: 'ru',
+  KG: 'ru',
+  // Turco
+  TR: 'tr',
+  // Azerí
+  AZ: 'az',
+  // Chino
+  CN: 'zh-CN',
+  HK: 'zh-CN',
+  MO: 'zh-CN',
+  TW: 'zh-CN',
+  // Farsi / Persa
+  IR: 'fa',
+  AF: 'fa',
+  TJ: 'fa',
+  // Árabe
+  SA: 'ar',
+  AE: 'ar',
+  QA: 'ar',
+  KW: 'ar',
+  BH: 'ar',
+  OM: 'ar',
+  JO: 'ar',
+  LB: 'ar',
+  EG: 'ar',
+  MA: 'ar',
+  DZ: 'ar',
+  TN: 'ar',
+  IQ: 'ar',
+  SY: 'ar',
+  YE: 'ar',
+  LY: 'ar',
+  SD: 'ar',
+  PS: 'ar',
+};
+
+/**
+ * Respaldo inmediato basado en la zona horaria IANA del navegador mientras responde la detección por IP.
+ */
+const TIMEZONE_TO_COUNTRY_MAP: Record<string, string> = {
+  'Asia/Tbilisi': 'GE',
+  'Europe/Madrid': 'ES',
+  'Atlantic/Canary': 'ES',
+  'Africa/Ceuta': 'ES',
+  'America/Argentina/Buenos_Aires': 'AR',
+  'America/Buenos_Aires': 'AR',
+  'America/Mexico_City': 'MX',
+  'America/Monterrey': 'MX',
+  'America/Cancun': 'MX',
+  'America/Bogota': 'CO',
+  'America/Santiago': 'CL',
+  'America/Lima': 'PE',
+  'America/Montevideo': 'UY',
+  'America/Caracas': 'VE',
+  'America/Guayaquil': 'EC',
+  'America/La_Paz': 'BO',
+  'America/Asuncion': 'PY',
+  'Europe/Moscow': 'RU',
+  'Europe/Kaliningrad': 'RU',
+  'Europe/Samara': 'RU',
+  'Asia/Yekaterinburg': 'RU',
+  'Asia/Novosibirsk': 'RU',
+  'Asia/Vladivostok': 'RU',
+  'Europe/Minsk': 'BY',
+  'Asia/Almaty': 'KZ',
+  'Asia/Bishkek': 'KG',
+  'Europe/Istanbul': 'TR',
+  'Asia/Istanbul': 'TR',
+  'Asia/Baku': 'AZ',
+  'Asia/Shanghai': 'CN',
+  'Asia/Urumqi': 'CN',
+  'Asia/Hong_Kong': 'HK',
+  'Asia/Macau': 'MO',
+  'Asia/Taipei': 'TW',
+  'Asia/Tehran': 'IR',
+  'Asia/Kabul': 'AF',
+  'Asia/Dushanbe': 'TJ',
+  'Asia/Riyadh': 'SA',
+  'Asia/Dubai': 'AE',
+  'Asia/Qatar': 'QA',
+  'Asia/Kuwait': 'KW',
+  'Asia/Bahrain': 'BH',
+  'Asia/Muscat': 'OM',
+  'Asia/Amman': 'JO',
+  'Asia/Beirut': 'LB',
+  'Africa/Cairo': 'EG',
+  'Africa/Casablanca': 'MA',
+  'Africa/Algiers': 'DZ',
+  'Africa/Tunis': 'TN',
+  'Asia/Baghdad': 'IQ',
+};
+
+export function mapCountryToLang(countryCode: string | null | undefined): SupportedLangCode {
+  if (!countryCode) return 'en';
+  const normalized = countryCode.trim().toUpperCase();
+  return COUNTRY_TO_LANG_MAP[normalized] ?? 'en';
+}
 
 /**
  * Glosario instantáneo para respuesta inmediata en navegación principal antes/durante la traducción neural.
@@ -117,6 +249,56 @@ const INSTANT_GLOSSARY: Record<string, Partial<Record<SupportedLangCode, string>
     fa: '💘 انجمن',
     ar: '💘 المجتمع',
   },
+  '💘 COMUNIDAD SKI TINDER': {
+    en: '💘 SKI TINDER COMMUNITY',
+    ka: '💘 თხილამურების საზოგადოება',
+    tr: '💘 SKI TINDER TOPLULUĞU',
+    az: '💘 SKI TINDER İCMASI',
+    ru: '💘 СООБЩЕСТВО SKI TINDER',
+    'zh-CN': '💘 滑雪社交社区',
+    fa: '💘 انجمن اسکی',
+    ar: '💘 مجتمع التزلج',
+  },
+  '💘 Comunidad Ski Tinder': {
+    en: '💘 Ski Tinder Community',
+    ka: '💘 თხილამურების საზოგადოება',
+    tr: '💘 Ski Tinder Topluluğu',
+    az: '💘 Ski Tinder İcması',
+    ru: '💘 Сообщество Ski Tinder',
+    'zh-CN': '💘 滑雪社交社区',
+    fa: '💘 انجمن اسکی',
+    ar: '💘 مجتمع التزلج',
+  },
+  'Calendario & Histórico': {
+    en: 'Calendar & History',
+    ka: 'კალენდარი და ისტორია',
+    tr: 'Takvim ve Geçmiş',
+    az: 'Təqvim və Tarixçə',
+    ru: 'Календарь и история',
+    'zh-CN': '日历与历史',
+    fa: 'تقویم و تاریخچه',
+    ar: 'التقويم والسجل',
+  },
+  'Modo Día': {
+    en: 'Day Mode',
+    ka: 'დღის რეჟიმი',
+    tr: 'Gündüz Modu',
+    az: 'Gündüz Rejimi',
+    ru: 'Дневной режим',
+    'zh-CN': '日间模式',
+    fa: 'حالت روز',
+    ar: 'الوضع النهاري',
+  },
+  'Modo Noche': {
+    en: 'Night Mode',
+    ka: 'ღამის რეჟიმი',
+    tr: 'Gece Modu',
+    az: 'Gecə Rejimi',
+    ru: 'Ночной режим',
+    'zh-CN': '夜间模式',
+    fa: 'حالت شب',
+    ar: 'الوضع الليلي',
+  },
   'Iniciar Sesión': {
     en: 'Sign In',
     ka: 'შესვლა',
@@ -192,7 +374,7 @@ const INSTANT_GLOSSARY: Record<string, Partial<Record<SupportedLangCode, string>
 @Injectable({ providedIn: 'root' })
 export class TranslationService {
   public readonly languages = SUPPORTED_LANGUAGES;
-  public readonly currentLang = signal<SupportedLangCode>('es');
+  public readonly currentLang = signal<SupportedLangCode>('en');
   public readonly translating = signal<boolean>(false);
 
   private readonly originalTextByNode = new WeakMap<Text, string>();
@@ -207,9 +389,25 @@ export class TranslationService {
     if (typeof window !== 'undefined') {
       this.setupMutationObserver();
       const urlLang = this.getUrlLang();
-      const initial = urlLang || this.getSavedLang();
-      if (initial && initial !== 'es') {
-        setTimeout(() => void this.setLanguage(initial, false), 250);
+      const manualLang = this.getManualLang();
+      const cachedCountry = this.getCachedCountryCode();
+      const tzCountry = this.inferCountryFromTimezone();
+      const initialCountry = cachedCountry || tzCountry;
+      const syncDefaultLang: SupportedLangCode = urlLang || manualLang || mapCountryToLang(initialCountry);
+
+      this.currentLang.set(syncDefaultLang);
+      this.applyHtmlLangAttrs(syncDefaultLang);
+
+      if (syncDefaultLang !== 'es') {
+        setTimeout(() => {
+          if (this.currentLang() === syncDefaultLang) {
+            void this.setLanguage(syncDefaultLang, false, false);
+          }
+        }, 250);
+      }
+
+      if (!urlLang && !manualLang) {
+        void this.detectCountryAndApplyDefault();
       }
     }
   }
@@ -217,6 +415,14 @@ export class TranslationService {
   public getCurrentOption(): LanguageOption {
     const code = this.currentLang();
     return this.languages.find((l) => l.code === code) || this.languages[this.languages.length - 1];
+  }
+
+  private applyHtmlLangAttrs(lang: SupportedLangCode): void {
+    const opt = this.languages.find((l) => l.code === lang);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = opt?.dir || 'ltr';
+    }
   }
 
   private getUrlLang(): SupportedLangCode | null {
@@ -228,12 +434,82 @@ export class TranslationService {
     }
   }
 
-  private getSavedLang(): SupportedLangCode | null {
+  private getManualLang(): SupportedLangCode | null {
     try {
-      const val = localStorage.getItem(LANG_STORAGE_KEY) as SupportedLangCode | null;
+      const val = localStorage.getItem(MANUAL_LANG_STORAGE_KEY) as SupportedLangCode | null;
       return val && this.languages.some((l) => l.code === val) ? val : null;
     } catch {
       return null;
+    }
+  }
+
+  private getCachedCountryCode(): string | null {
+    try {
+      const val = sessionStorage.getItem(DETECTED_COUNTRY_STORAGE_KEY);
+      return val && /^[A-Za-z]{2}$/.test(val) ? val.toUpperCase() : null;
+    } catch {
+      return null;
+    }
+  }
+
+  public inferCountryFromTimezone(): string | null {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (!tz) return null;
+      return TIMEZONE_TO_COUNTRY_MAP[tz] ?? null;
+    } catch {
+      return null;
+    }
+  }
+
+  private async fetchCountryCodeFromIp(): Promise<string | null> {
+    const fetchWithTimeout = async (url: string): Promise<string | null> => {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 3500);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok) return null;
+        const data = (await res.json()) as { country?: unknown; country_code?: unknown };
+        const raw = typeof data?.country === 'string' ? data.country : typeof data?.country_code === 'string' ? data.country_code : null;
+        return raw && /^[A-Za-z]{2}$/.test(raw.trim()) ? raw.trim().toUpperCase() : null;
+      } catch {
+        return null;
+      } finally {
+        clearTimeout(timeout);
+      }
+    };
+
+    const primary = await fetchWithTimeout('https://api.country.is/');
+    if (primary) return primary;
+    return fetchWithTimeout('https://get.geojs.io/v1/ip/country.json');
+  }
+
+  private async detectCountryAndApplyDefault(): Promise<void> {
+    try {
+      const cached = this.getCachedCountryCode();
+      const [countryCode] = await Promise.all([
+        cached ? Promise.resolve(cached) : this.fetchCountryCodeFromIp(),
+        new Promise<void>((resolve) => setTimeout(resolve, 260)),
+      ]);
+
+      // Respetar siempre una selección manual o un ?lang= realizado mientras llegaba la respuesta
+      if (this.getUrlLang() || this.getManualLang()) {
+        return;
+      }
+
+      if (countryCode) {
+        try {
+          sessionStorage.setItem(DETECTED_COUNTRY_STORAGE_KEY, countryCode);
+        } catch {
+          // ignore
+        }
+        const detectedLang = mapCountryToLang(countryCode);
+        if (detectedLang !== this.currentLang()) {
+          await this.setLanguage(detectedLang, false, false);
+        }
+      }
+    } catch {
+      // Fallback silencioso al idioma inicial resuelto por zona horaria o inglés por defecto
     }
   }
 
@@ -273,10 +549,13 @@ export class TranslationService {
     });
   }
 
-  public async setLanguage(lang: SupportedLangCode, syncUrl = true): Promise<void> {
+  public async setLanguage(lang: SupportedLangCode, syncUrl = true, isManual = true): Promise<void> {
     this.currentLang.set(lang);
     try {
       localStorage.setItem(LANG_STORAGE_KEY, lang);
+      if (isManual) {
+        localStorage.setItem(MANUAL_LANG_STORAGE_KEY, lang);
+      }
     } catch {
       // ignore
     }
@@ -284,22 +563,14 @@ export class TranslationService {
     if (syncUrl && typeof window !== 'undefined') {
       try {
         const url = new URL(window.location.href);
-        if (lang === 'es') {
-          url.searchParams.delete('lang');
-        } else {
-          url.searchParams.set('lang', lang);
-        }
+        url.searchParams.set('lang', lang);
         window.history.replaceState(null, '', url.pathname + url.search + url.hash);
       } catch {
         // ignore URL sync errors
       }
     }
 
-    const opt = this.languages.find((l) => l.code === lang);
-    if (typeof document !== 'undefined') {
-      document.documentElement.lang = lang;
-      document.documentElement.dir = opt?.dir || 'ltr';
-    }
+    this.applyHtmlLangAttrs(lang);
 
     if (lang === 'es') {
       this.restoreOriginals();
