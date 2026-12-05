@@ -44,102 +44,21 @@ function formatDateYmd(d: Date): string {
   return d.toISOString().slice(0, 10);
 }
 
-function buildSeedHistory(): {
-  daily: DailyAnalyticsSummary[];
-  logs: AnalyticsSessionLog[];
-} {
-  const today = new Date();
-  const daily: DailyAnalyticsSummary[] = [];
-  const logs: AnalyticsSessionLog[] = [];
-  const samplePaths = [
-    '/',
-    '/estacion/gudauri',
-    '/estacion/bakuriani',
-    '/estacion/tetnuldi',
-    '/estacion/hatsvali',
-    '/estacion/goderdzi',
-    '/comparador',
-    '/webcams',
-    '/videos',
-    '/opiniones',
-  ];
-  const sampleUsers = [
-    'visitante@anonimo',
-    'giorgi.tbilisi@gmail.com',
-    'elena.ski@outlook.com',
-    'marko.freeride@gmail.com',
-    'sofia.caucasus@yahoo.com',
-  ];
-
-  // Histórico simulado de 14 días para demostración cuando el modo Fake está seleccionado.
-  for (let i = 13; i >= 0; i--) {
-    const dt = new Date(today.getTime() - i * 86400000);
-    const ymd = formatDateYmd(dt);
-    const wave = Math.sin(i * 0.7) * 28;
-    const weekendBoost = dt.getDay() === 0 || dt.getDay() === 6 ? 48 : 0;
-    const uniqueUsers = Math.round(92 + wave + weekendBoost + (14 - i) * 3.5);
-    const totalSessions = Math.round(uniqueUsers * 1.28);
-    const pageViews = Math.round(totalSessions * 3.8);
-    const avgSessionSeconds = Math.round(215 + ((i * 19) % 110));
-    const totalDwellSeconds = totalSessions * avgSessionSeconds;
-
-    daily.push({
-      date: ymd,
-      uniqueUsers,
-      totalSessions,
-      pageViews,
-      avgSessionSeconds,
-      totalDwellSeconds,
-      bounceRatePct: Math.round(22 + (i % 7) * 2.1),
-      topResort: i % 3 === 0 ? 'Tetnuldi' : i % 2 === 0 ? 'Bakuriani' : 'Gudauri',
-      origin: 'seed',
-    });
-
-    for (let k = 0; k < 2; k++) {
-      const p = samplePaths[(i + k * 3) % samplePaths.length];
-      const u = sampleUsers[(i + k) % sampleUsers.length];
-      const dwell = 65 + ((i * 29 + k * 47) % 290);
-      logs.push({
-        id: `seed-${ymd}-${k}`,
-        date: ymd,
-        timestampIso: `${ymd}T${String(10 + k * 4).padStart(2, '0')}:24:00.000Z`,
-        userEmail: u,
-        userRole: u.includes('anonimo') ? 'visitante' : 'usuario',
-        path: p,
-        pageTitle: resolvePageTitle(p),
-        dwellSeconds: dwell,
-        device: (i + k) % 3 === 0 ? 'Móvil' : 'Escritorio',
-        isLive: false,
-      });
-    }
-  }
-
-  return { daily, logs };
-}
-
 @Injectable({ providedIn: 'root' })
 export class AnalyticsTrackerService {
   private readonly fb = inject(FirebaseService);
   private readonly router = inject(Router);
   private readonly auth = inject(AuthService);
 
-  private readonly seed = buildSeedHistory();
   private readonly liveLogsSignal = signal<AnalyticsSessionLog[]>(this.loadStoredLogs());
   private readonly firestoreLogsSignal = signal<AnalyticsSessionLog[]>([]);
 
-  public readonly dataMode = signal<'real' | 'fake'>('real');
   public readonly firestoreSyncOk = signal<boolean>(false);
 
   private currentLogId: string | null = null;
   private activePath = '/';
   private pageEnterMs = Date.now();
-  private heartbeatTimer: ReturnType<typeof setInterval> | null = null;
-  private syncTimer: ReturnType<typeof setInterval> | null = null;
   private visitorId = this.getOrCreateVisitorId();
-
-  public setDataMode(mode: 'real' | 'fake'): void {
-    this.dataMode.set(mode);
-  }
 
   public readonly realSessionLogs = computed<AnalyticsSessionLog[]>(() => {
     const mergedMap = new Map<string, AnalyticsSessionLog>();
@@ -155,9 +74,6 @@ export class AnalyticsTrackerService {
   public readonly realLogsCount = computed<number>(() => this.realSessionLogs().length);
 
   public readonly allSessionLogs = computed<AnalyticsSessionLog[]>(() => {
-    if (this.dataMode() === 'fake') {
-      return [...this.seed.logs].sort((a, b) => b.timestampIso.localeCompare(a.timestampIso));
-    }
     return this.realSessionLogs();
   });
 
@@ -176,10 +92,6 @@ export class AnalyticsTrackerService {
   });
 
   public readonly dailyMetrics = computed<DailyAnalyticsSummary[]>(() => {
-    if (this.dataMode() === 'fake') {
-      return [...this.seed.daily].sort((a, b) => a.date.localeCompare(b.date));
-    }
-
     const byDateLogs = new Map<string, AnalyticsSessionLog[]>();
     for (const l of this.realSessionLogs()) {
       const list = byDateLogs.get(l.date) || [];
@@ -324,18 +236,6 @@ export class AnalyticsTrackerService {
         this.recordPageEnter(ev.urlAfterRedirects || ev.url || '/');
       });
 
-    this.heartbeatTimer = setInterval(() => {
-      if (document.visibilityState === 'visible') {
-        this.flushActiveDwell(false);
-      }
-    }, 5000);
-
-    this.syncTimer = setInterval(() => {
-      if (document.visibilityState === 'visible') {
-        void this.syncFromFirestore();
-      }
-    }, 30000);
-
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') {
         this.flushActiveDwell(true);
@@ -446,6 +346,7 @@ export class AnalyticsTrackerService {
   }
 
   public async syncFromFirestore(): Promise<void> {
+    this.flushActiveDwell(false);
     try {
       const q = query(
         collection(this.fb.firestore, 'infosnow_pageviews'),
@@ -475,15 +376,6 @@ export class AnalyticsTrackerService {
       this.firestoreSyncOk.set(true);
     } catch {
       this.firestoreSyncOk.set(false);
-    }
-  }
-
-  public ngOnDestroy(): void {
-    if (this.heartbeatTimer) {
-      clearInterval(this.heartbeatTimer);
-    }
-    if (this.syncTimer) {
-      clearInterval(this.syncTimer);
     }
   }
 }

@@ -56,12 +56,10 @@ Chart.register(...registerables);
                 {{ tracker.firestoreSyncOk() ? '🟢 Firestore Tracking Anónimo Activo' : '💾 Modo Respaldo Local' }}
               </span>
               <app-data-origin-info
-                [originType]="tracker.dataMode() === 'real' ? 'real' : 'inventado'"
+                originType="real"
                 [showTag]="true"
-                [title]="tracker.dataMode() === 'real' ? 'Modo Datos Reales en Vivo' : 'Modo Datos Fake (Demostración 14d)'"
-                [source]="tracker.dataMode() === 'real'
-                  ? 'Mostrando únicamente eventos reales capturados por AnalyticsTrackerService (NavigationEnd + heartbeat cada 5s) en localStorage, Firestore (infosnow_pageviews) y Firebase Analytics.'
-                  : 'Mostrando exclusivamente la serie histórica simulada de 14 días para pruebas visuales de gráficos y tablas.'">
+                title="Modo Datos Reales en Vivo"
+                source="Mostrando eventos reales capturados por AnalyticsTrackerService (NavigationEnd + salida/sincronización manual) en localStorage, Firestore (infosnow_pageviews) y Firebase Analytics.">
               </app-data-origin-info>
             </div>
             <h1 class="text-2xl sm:text-3xl font-black text-white">
@@ -83,24 +81,6 @@ Chart.register(...registerables);
               <span>🧪</span>
               <span>Mock: {{ community.mockModeEnabled() ? 'ON' : 'OFF' }}</span>
             </button>
-
-            <!-- Selector Real / Fake Analytics -->
-            <div class="inline-flex items-center rounded-xl border border-slate-700 bg-slate-950 p-1 gap-1">
-              <button
-                type="button"
-                (click)="tracker.setDataMode('real')"
-                class="btn btn-xs font-extrabold whitespace-nowrap"
-                [ngClass]="tracker.dataMode() === 'real' ? 'btn-success text-slate-950' : 'btn-ghost text-slate-300 hover:text-white'">
-                🟢 Real ({{ tracker.realLogsCount() }})
-              </button>
-              <button
-                type="button"
-                (click)="tracker.setDataMode('fake')"
-                class="btn btn-xs font-extrabold whitespace-nowrap"
-                [ngClass]="tracker.dataMode() === 'fake' ? 'btn-warning text-slate-950' : 'btn-ghost text-slate-300 hover:text-white'">
-                🧪 Fake (Demo 14d)
-              </button>
-            </div>
 
             <button type="button" (click)="syncAllAdmin()" class="btn btn-sm btn-outline btn-warning font-bold shrink-0 whitespace-nowrap">
               ↻ Sincronizar Firestore
@@ -517,15 +497,13 @@ Chart.register(...registerables);
           <div class="rounded-2xl border border-slate-800 bg-slate-900/85 p-4 space-y-1.5">
             <div class="flex items-start justify-between gap-2">
               <span class="text-[11px] font-black uppercase tracking-wider text-amber-300 min-w-0 leading-tight">
-                {{ tracker.dataMode() === 'real' ? 'Usuarios Hoy (En Vivo)' : 'Usuarios Hoy (Fake)' }}
+                Usuarios Hoy (En Vivo)
               </span>
               <app-data-origin-info
-                [originType]="tracker.dataMode() === 'real' ? 'real' : 'inventado'"
+                originType="real"
                 [showTag]="true"
                 title="Usuarios Únicos Hoy"
-                [source]="tracker.dataMode() === 'real'
-                  ? 'Conteo en directo de visitantes/cuentas reales capturadas durante la jornada actual.'
-                  : 'Dato sintético simulado de demostración para la jornada actual.'">
+                source="Conteo de visitantes y cuentas reales capturadas durante la jornada actual.">
               </app-data-origin-info>
             </div>
             <div class="text-2xl font-black text-white font-mono">{{ todaySummary().uniqueUsers }}</div>
@@ -537,15 +515,13 @@ Chart.register(...registerables);
           <div class="rounded-2xl border border-slate-800 bg-slate-900/85 p-4 space-y-1.5">
             <div class="flex items-start justify-between gap-2">
               <span class="text-[11px] font-black uppercase tracking-wider text-sky-300 min-w-0 leading-tight">
-                {{ tracker.dataMode() === 'real' ? 'Usuarios Reales Acumulados' : 'Usuarios Fake (14 Días)' }}
+                Usuarios Reales Acumulados
               </span>
               <app-data-origin-info
-                [originType]="tracker.dataMode() === 'real' ? 'real' : 'inventado'"
+                originType="real"
                 [showTag]="true"
                 title="Acumulado del Periodo"
-                [source]="tracker.dataMode() === 'real'
-                  ? 'Suma exclusiva de días reales trackeados en navegador/Firestore sin datos ficticios.'
-                  : 'Serie simulada completa de los últimos 14 días (modo Fake).'">
+                source="Suma exclusiva de días reales trackeados en navegador/Firestore.">
               </app-data-origin-info>
             </div>
             <div class="text-2xl font-black text-sky-300 font-mono">{{ totalUsers14d() }}</div>
@@ -560,12 +536,10 @@ Chart.register(...registerables);
                 Tiempo Medio / Página
               </span>
               <app-data-origin-info
-                [originType]="tracker.dataMode() === 'real' ? 'real' : 'inventado'"
+                originType="real"
                 [showTag]="true"
                 title="Permanencia Media (Dwell Time)"
-                [source]="tracker.dataMode() === 'real'
-                  ? 'Medición automática real en segundos entre NavigationEnd y salida/heartbeat cada 5s.'
-                  : 'Tiempos de permanencia simulados del dataset de demostración.'">
+                source="Medición real en segundos entre navegación, cierre y sincronización manual.">
               </app-data-origin-info>
             </div>
             <div class="text-2xl font-black text-emerald-300 font-mono">{{ formatDuration(avgDwellOverall()) }}</div>
@@ -580,10 +554,10 @@ Chart.register(...registerables);
                 Página Más Visitada
               </span>
               <app-data-origin-info
-                [originType]="tracker.dataMode() === 'real' ? 'real' : 'inventado'"
+                originType="real"
                 [showTag]="true"
                 title="Ranking de Páginas"
-                source="Agrupado directamente de tracker.pagePerformance() según el modo activo (Real o Fake).">
+                source="Agrupado directamente de tracker.pagePerformance() con los datos reales sincronizados.">
               </app-data-origin-info>
             </div>
             <div class="text-lg font-black text-white truncate">{{ topPage()?.title || 'Sin datos aún' }}</div>
@@ -850,7 +824,7 @@ export class AdminComponent implements OnInit {
       totalDwellSeconds: 0,
       bounceRatePct: 0,
       topResort: 'Gudauri',
-      origin: this.tracker.dataMode() === 'real' ? ('real' as const) : ('seed' as const),
+      origin: 'real' as const,
     };
   });
 
