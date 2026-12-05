@@ -144,7 +144,7 @@ const HOME_SEO: Record<SupportedLangCode, LocalizedRouteCopy> = {
   },
 };
 
-type SectionKey = 'comparador' | 'historico' | 'webcams' | 'videos' | 'opiniones' | 'admin';
+type SectionKey = 'comparador' | 'historico' | 'webcams' | 'videos' | 'opiniones' | 'comunidad' | 'admin';
 
 const SECTION_SEO: Record<SectionKey, Record<SupportedLangCode, LocalizedRouteCopy>> = {
   comparador: {
@@ -381,6 +381,25 @@ const SECTION_SEO: Record<SectionKey, Record<SupportedLangCode, LocalizedRouteCo
       description: 'اقرأ وشارك تقييمات المتزلجين حول جودة الثلوج والازدحام في منتجعات التزلج الجورجية.',
       keywords: 'آراء التزلج غودوري، تقييم منتجعات جورجيا',
     },
+  },
+  comunidad: {
+    es: {
+      title: 'Comunidad Ski Tinder & Quedadas en Georgia | InfoSnow Georgia',
+      description: 'Conoce otros esquiadores en Gudauri, Bakuriani, Tetnuldi, Hatsvali y Goderdzi: perfiles Tinder con fotos y vídeos, calendario con puntos de encuentro, excursiones grupales, swipes y chats 1 a 1.',
+      keywords: 'comunidad esquí Georgia, tinder esquiadores, quedadas Gudauri, compañeros esquí',
+    },
+    en: {
+      title: 'Ski Community, Meetups & Skier Tinder | InfoSnow Georgia',
+      description: 'Meet skiers and snowboarders in Georgia: Tinder-style skier profiles, ski calendar with meeting points, group trips, swipe right/left and 1-on-1 chats.',
+      keywords: 'Georgia ski community, meet skiers Gudauri, ski buddy Georgia',
+    },
+    ka: { title: 'მოთხილამურეთა საზოგადოება | InfoSnow', description: 'გაიცანით მოთხილამურეები საქართველოში', keywords: 'comunidad' },
+    tr: { title: 'Kayak Topluluğu ve Buluşmalar | InfoSnow', description: 'Gürcistan kayakçıları ile tanışın', keywords: 'comunidad' },
+    az: { title: 'Xizək İcması və Görüşlər | InfoSnow', description: 'Gürcüstanda xizəkçilərlə tanış olun', keywords: 'comunidad' },
+    ru: { title: 'Сообщество лыжников Грузии | InfoSnow', description: 'Знакомства и совместное катание на курортах Грузии', keywords: 'comunidad' },
+    'zh-CN': { title: '格鲁吉亚滑雪社区与约伴 | InfoSnow', description: '结识雪友、约伴滑雪与群聊', keywords: 'comunidad' },
+    fa: { title: 'انجمن اسکی‌بازان گرجستان | InfoSnow', description: 'آشنایی با اسکی‌بازان و هماهنگی گروهی', keywords: 'comunidad' },
+    ar: { title: 'مجتمع المتزلجين في جورجيا | InfoSnow', description: 'تعارف المتزلجين وتنظيم الرحلات الجماعية', keywords: 'comunidad' },
   },
   admin: {
     es: {

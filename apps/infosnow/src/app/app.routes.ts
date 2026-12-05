@@ -49,6 +49,13 @@ export const appRoutes: Route[] = [
       ),
   },
   {
+    path: 'comunidad',
+    loadComponent: () =>
+      import('./features/comunidad/comunidad.component').then(
+        (m) => m.ComunidadComponent
+      ),
+  },
+  {
     path: 'admin',
     loadComponent: () =>
       import('./features/admin/admin.component').then((m) => m.AdminComponent),

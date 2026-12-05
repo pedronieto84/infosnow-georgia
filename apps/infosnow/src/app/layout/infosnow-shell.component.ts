@@ -4,6 +4,7 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
 import { GEORGIA_RESORTS, MTA_SCRAPED_META } from '../core/data/georgia-resorts.data';
 import { AnalyticsTrackerService } from '../core/services/analytics-tracker.service';
 import { AuthService } from '../core/services/auth.service';
+import { CommunityService } from '../core/services/community.service';
 import { SeoService } from '../core/services/seo.service';
 import { ThemeService } from '../core/services/theme.service';
 import { WeatherService } from '../core/services/weather.service';
@@ -93,14 +94,14 @@ function buildBackgroundSnowflakes(count = 44): BackgroundSnowflake[] {
       <!-- Top Header Bar -->
       <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-xl">
         <div class="w-full max-w-[2200px] mx-auto px-3 sm:px-6 lg:px-8 2xl:px-12">
-          <div class="h-16 flex items-center justify-between gap-2 sm:gap-3">
+          <div class="min-h-14 py-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
             <!-- Top-Left: Flags Language Switcher + Animated SVG Brand Logo -->
             <div class="flex items-center gap-2 sm:gap-3 shrink-0">
               <app-language-switcher></app-language-switcher>
 
               <a routerLink="/" class="flex items-center gap-2 group shrink-0">
-              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500/20 to-indigo-600/20 border border-sky-400/35 flex items-center justify-center relative overflow-hidden shadow-lg shadow-sky-500/10">
-                <svg class="w-8 h-8" viewBox="0 0 48 48" fill="none">
+              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-sky-500/20 to-indigo-600/20 border border-sky-400/35 flex items-center justify-center relative overflow-hidden shadow-lg shadow-sky-500/10">
+                <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 48 48" fill="none">
                   <path d="M4 38 L18 14 L27 26 L34 17 L44 38 Z" fill="url(#peakGrad)" />
                   <path d="M18 14 L14 21 L18 19 L22 22 Z" fill="#f8fafc" />
                   <path d="M34 17 L30.5 22.5 L34 21 L37.5 23.5 Z" fill="#f8fafc" />
@@ -130,13 +131,13 @@ function buildBackgroundSnowflakes(count = 44): BackgroundSnowflake[] {
             </a>
             </div>
 
-            <!-- Primary Desktop Navigation -->
-            <nav class="hidden lg:flex items-center gap-1">
+            <!-- Primary Desktop Navigation (wraps neatly below 2xl so top-right Mock & Auth never overflow) -->
+            <nav class="hidden lg:flex order-3 w-full 2xl:order-none 2xl:w-auto items-center justify-center 2xl:justify-start flex-wrap gap-1 border-t border-slate-800/60 pt-1.5 2xl:border-t-0 2xl:pt-0">
               <a
                 routerLink="/"
                 routerLinkActive="bg-sky-500/20 text-sky-300 border-sky-400/40"
                 [routerLinkActiveOptions]="{ exact: true }"
-                class="px-3 py-1.5 rounded-lg text-xs font-bold border border-transparent text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all whitespace-nowrap">
+                class="px-2.5 py-1 rounded-lg text-xs font-bold border border-transparent text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all whitespace-nowrap">
                 Parte de Nieve
               </a>
 
@@ -145,7 +146,7 @@ function buildBackgroundSnowflakes(count = 44): BackgroundSnowflake[] {
                 <button
                   type="button"
                   (click)="resortsMenuOpen.set(!resortsMenuOpen())"
-                  class="px-3 py-1.5 rounded-lg text-xs font-bold border border-transparent text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all flex items-center gap-1 whitespace-nowrap">
+                  class="px-2.5 py-1 rounded-lg text-xs font-bold border border-transparent text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all flex items-center gap-1 whitespace-nowrap">
                   <span>Estaciones (5)</span>
                   <span class="text-[10px] text-sky-400">▾</span>
                 </button>
@@ -175,43 +176,49 @@ function buildBackgroundSnowflakes(count = 44): BackgroundSnowflake[] {
               <a
                 routerLink="/comparador"
                 routerLinkActive="bg-sky-500/20 text-sky-300 border-sky-400/40"
-                class="px-3 py-1.5 rounded-lg text-xs font-bold border border-transparent text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all whitespace-nowrap">
+                class="px-2.5 py-1 rounded-lg text-xs font-bold border border-transparent text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all whitespace-nowrap">
                 Comparador
               </a>
               <a
                 routerLink="/historico"
                 routerLinkActive="bg-sky-500/20 text-sky-300 border-sky-400/40"
-                class="px-3 py-1.5 rounded-lg text-xs font-bold border border-transparent text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all whitespace-nowrap">
+                class="px-2.5 py-1 rounded-lg text-xs font-bold border border-transparent text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all whitespace-nowrap">
                 Calendario &amp; Histórico
               </a>
               <a
                 routerLink="/webcams"
                 routerLinkActive="bg-sky-500/20 text-sky-300 border-sky-400/40"
-                class="px-3 py-1.5 rounded-lg text-xs font-bold border border-transparent text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all whitespace-nowrap">
+                class="px-2.5 py-1 rounded-lg text-xs font-bold border border-transparent text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all whitespace-nowrap">
                 Webcams &amp; Fotos
               </a>
               <a
                 routerLink="/videos"
                 routerLinkActive="bg-sky-500/20 text-sky-300 border-sky-400/40"
-                class="px-3 py-1.5 rounded-lg text-xs font-bold border border-transparent text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all whitespace-nowrap">
+                class="px-2.5 py-1 rounded-lg text-xs font-bold border border-transparent text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all whitespace-nowrap">
                 Vídeos
               </a>
               <a
                 routerLink="/opiniones"
                 routerLinkActive="bg-sky-500/20 text-sky-300 border-sky-400/40"
-                class="px-3 py-1.5 rounded-lg text-xs font-bold border border-transparent text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all whitespace-nowrap">
+                class="px-2.5 py-1 rounded-lg text-xs font-bold border border-transparent text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all whitespace-nowrap">
                 Opiniones
+              </a>
+              <a
+                routerLink="/comunidad"
+                routerLinkActive="bg-pink-500/20 text-pink-300 border-pink-400/50"
+                class="px-2.5 py-1 rounded-lg text-xs font-extrabold border border-pink-500/30 bg-pink-500/10 text-pink-300 hover:bg-pink-500/20 transition-all whitespace-nowrap">
+                💘 Comunidad
               </a>
               <a
                 *ngIf="auth.isAdmin()"
                 routerLink="/admin"
                 routerLinkActive="bg-amber-500/20 text-amber-300 border-amber-400/50"
-                class="px-3 py-1.5 rounded-lg text-xs font-extrabold border border-amber-500/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 transition-all whitespace-nowrap">
+                class="px-2.5 py-1 rounded-lg text-xs font-extrabold border border-amber-500/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 transition-all whitespace-nowrap">
                 📊 Admin
               </a>
             </nav>
 
-            <!-- Top-Right Theme Toggle + Login / Auth Button + Mobile Menu -->
+            <!-- Top-Right Theme Toggle + Login / Auth Button + Admin Mock Button + Mobile Menu -->
             <div class="flex items-center gap-2 shrink-0">
               <button
                 type="button"
@@ -234,12 +241,12 @@ function buildBackgroundSnowflakes(count = 44): BackgroundSnowflake[] {
               </ng-container>
 
               <ng-template #loggedInBox>
-                <div class="flex items-center gap-2 bg-slate-900 border border-slate-700/80 rounded-xl px-2.5 py-1">
+                <div class="flex items-center gap-1.5 bg-slate-900 border border-slate-700/80 rounded-xl px-2 py-1">
                   <div class="hidden sm:block text-right leading-tight">
-                    <div class="text-[11px] font-bold text-white max-w-[140px] truncate">
+                    <div class="text-[11px] font-bold text-white max-w-[130px] truncate">
                       {{ auth.currentUser()?.displayName }}
                     </div>
-                    <div class="text-[9px] font-mono text-slate-400 max-w-[140px] truncate">
+                    <div class="hidden xl:block text-[9px] font-mono text-slate-400 max-w-[140px] truncate">
                       {{ auth.currentUser()?.email }}
                     </div>
                   </div>
@@ -266,6 +273,25 @@ function buildBackgroundSnowflakes(count = 44): BackgroundSnowflake[] {
                   </button>
                 </div>
               </ng-template>
+
+              <button
+                *ngIf="auth.isAdmin()"
+                type="button"
+                (click)="community.toggleMockData()"
+                [disabled]="community.mockBusy()"
+                title="Activar o desactivar Mock Data en toda la plataforma"
+                class="btn btn-sm font-extrabold gap-1.5 shrink-0 whitespace-nowrap transition-all"
+                [ngClass]="community.mockModeEnabled()
+                  ? '!bg-amber-400 hover:!bg-amber-300 !text-slate-950 border-amber-300 shadow-lg shadow-amber-500/25'
+                  : '!bg-slate-900 hover:!bg-slate-800 !text-amber-300 border border-amber-500/50'">
+                <span>🧪</span>
+                <span>Mock</span>
+                <span
+                  class="badge badge-xs font-mono"
+                  [ngClass]="community.mockModeEnabled() ? 'badge-neutral' : 'badge-ghost'">
+                  {{ community.mockModeEnabled() ? 'ON' : 'OFF' }}
+                </span>
+              </button>
 
               <button
                 type="button"
@@ -306,6 +332,7 @@ function buildBackgroundSnowflakes(count = 44): BackgroundSnowflake[] {
             <a routerLink="/webcams" (click)="mobileMenuOpen.set(false)" class="btn btn-sm btn-ghost justify-start border border-slate-800">📷 Webcams</a>
             <a routerLink="/videos" (click)="mobileMenuOpen.set(false)" class="btn btn-sm btn-ghost justify-start border border-slate-800">🎬 Vídeos</a>
             <a routerLink="/opiniones" (click)="mobileMenuOpen.set(false)" class="btn btn-sm btn-ghost justify-start border border-slate-800">💬 Opiniones</a>
+            <a routerLink="/comunidad" (click)="mobileMenuOpen.set(false)" class="btn btn-sm btn-outline btn-secondary justify-start">💘 Comunidad</a>
             <a *ngIf="auth.isAdmin()" routerLink="/admin" (click)="mobileMenuOpen.set(false)" class="btn btn-sm btn-outline btn-warning justify-start">🛡️ Admin</a>
           </div>
         </div>
@@ -362,6 +389,7 @@ function buildBackgroundSnowflakes(count = 44): BackgroundSnowflake[] {
 })
 export class InfoSnowShellComponent {
   public readonly auth = inject(AuthService);
+  public readonly community = inject(CommunityService);
   public readonly theme = inject(ThemeService);
   public readonly weather = inject(WeatherService);
   private readonly tracker = inject(AnalyticsTrackerService);

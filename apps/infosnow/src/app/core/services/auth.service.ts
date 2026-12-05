@@ -14,6 +14,11 @@ import { FirebaseService } from './firebase.service';
 
 export const ADMIN_EMAIL = 'pedro.nieto.sanchez@gmail.com';
 
+export function isAdminEmail(email?: string | null): boolean {
+  const clean = (email || '').trim().toLowerCase();
+  return clean === 'pedro.nieto.sanchez@gmail.com' || clean === 'pedro.nieto.sanchez@gmail';
+}
+
 export interface InfoSnowUser {
   uid: string;
   email: string;
@@ -34,9 +39,7 @@ export class AuthService {
   public readonly authReady = signal<boolean>(false);
 
   public readonly isAuthenticated = computed(() => Boolean(this.currentUser()));
-  public readonly isAdmin = computed(
-    () => (this.currentUser()?.email || '').trim().toLowerCase() === ADMIN_EMAIL
-  );
+  public readonly isAdmin = computed(() => isAdminEmail(this.currentUser()?.email));
 
   constructor() {
     onAuthStateChanged(this.fb.auth, (fbUser: User | null) => {
@@ -153,7 +156,7 @@ export class AuthService {
     this.loginModalOpen.set(false);
     this.authError.set('');
 
-    if (user.email.trim().toLowerCase() === ADMIN_EMAIL) {
+    if (isAdminEmail(user.email) && !this.router.url.startsWith('/comunidad')) {
       void this.router.navigate(['/admin']);
     }
   }

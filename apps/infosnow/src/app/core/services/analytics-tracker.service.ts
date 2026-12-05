@@ -31,6 +31,7 @@ const ROUTE_TITLES: RouteLabelEntry[] = [
   { match: (p) => p.includes('/webcams'), title: 'Webcams & Fotos' },
   { match: (p) => p.includes('/videos'), title: 'Videoteca & Descensos POV' },
   { match: (p) => p.includes('/opiniones'), title: 'Opiniones de Usuarios' },
+  { match: (p) => p.includes('/comunidad'), title: 'Comunidad & Ski Tinder' },
   { match: (p) => p.includes('/admin'), title: 'Panel Admin & Analítica' },
 ];
 
