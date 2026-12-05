@@ -1,0 +1,42 @@
+{
+  "hosting": {
+    "public": "dist/apps/infosnow/browser",
+    "ignore": [
+      "firebase.infosnow.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/api/sync-snow",
+        "function": {
+          "functionId": "syncSnowNow",
+          "region": "europe-west1"
+        }
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "functions": [
+    {
+      "source": "apps/infosnow-functions",
+      "codebase": "infosnow-functions",
+      "runtime": "nodejs22",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log"
+      ]
+    }
+  ],
+  "firestore": {
+    "rules": "firestore.infosnow.rules"
+  },
+  "storage": {
+    "rules": "storage.infosnow.rules"
+  }
+}

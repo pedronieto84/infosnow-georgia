@@ -1,0 +1,438 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  /* Prevent DaisyUI v4 fixed-height badges/chips from overflowing their pill box */
+  .badge {
+    height: auto;
+    min-height: 1.375rem;
+    padding: 0.15rem 0.55rem;
+    line-height: 1.25;
+    letter-spacing: normal;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .badge-lg {
+    height: auto;
+    min-height: 1.625rem;
+    padding: 0.225rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25;
+  }
+
+  .badge-md {
+    height: auto;
+    min-height: 1.375rem;
+    padding: 0.15rem 0.55rem;
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+
+  .badge-sm {
+    height: auto;
+    min-height: 1.25rem;
+    padding: 0.125rem 0.45rem;
+    font-size: 0.6875rem;
+    line-height: 1.2;
+  }
+
+  .badge-xs {
+    height: auto;
+    min-height: 1.125rem;
+    padding: 0.1rem 0.375rem;
+    font-size: 0.625rem;
+    line-height: 1.2;
+  }
+
+  .badge:empty {
+    padding: 0;
+    min-height: 0;
+  }
+}
+
+html, body {
+  min-height: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  background-color: #020617;
+  color: #f8fafc;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.7);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.65);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* InfoSnow Alpine SVG Animations */
+@keyframes gondolaRide {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  50% {
+    transform: translate(115px, -31px);
+  }
+}
+
+@keyframes snowDrift {
+  0% {
+    transform: translateY(-12px) translateX(0px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(180px) translateX(18px);
+    opacity: 0;
+  }
+}
+
+@keyframes radarPing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes auroraShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gondola {
+  animation: gondolaRide 12s ease-in-out infinite;
+}
+
+.animate-snow-1 {
+  animation: snowDrift 5.5s linear infinite;
+}
+
+.animate-snow-2 {
+  animation: snowDrift 7.2s linear 1.4s infinite;
+}
+
+.animate-snow-3 {
+  animation: snowDrift 6.4s linear 2.8s infinite;
+}
+
+.animate-radar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radarPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.alpine-glass {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.86), rgba(15, 23, 42, 0.64));
+  backdrop-filter: blur(14px);
+}
+
+.alpine-aurora {
+  background-size: 200% 200%;
+  animation: auroraShift 12s ease infinite;
+}
+
+@keyframes globalSnowfall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--flake-opacity, 0.75);
+  }
+  50% {
+    transform: translate3d(var(--flake-sway, 22px), 52vh, 0) rotate(180deg);
+  }
+  90% {
+    opacity: var(--flake-opacity, 0.75);
+  }
+  100% {
+    transform: translate3d(calc(var(--flake-sway, 22px) * -0.6), 108vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.snowflake-particle {
+  position: absolute;
+  top: -10vh;
+  will-change: transform, opacity;
+  animation-name: globalSnowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* InfoSnow Solid Opaque Popups (Night default & Day override) */
+.infosnow-opaque-popup {
+  background-color: #020617 !important;
+  opacity: 1 !important;
+}
+
+.infosnow-opaque-subpanel {
+  background-color: #0f172a !important;
+}
+
+/* InfoSnow Day Mode (Modo Día Alpino) */
+html.theme-day,
+html.theme-day body {
+  background-color: #eef5fc;
+  color: #0f172a;
+}
+
+html.theme-day ::-webkit-scrollbar-track {
+  background: #e2e8f0;
+}
+
+html.theme-day ::-webkit-scrollbar-thumb {
+  background: rgba(2, 132, 199, 0.45);
+}
+
+html.theme-day ::-webkit-scrollbar-thumb:hover {
+  background: rgba(2, 132, 199, 0.7);
+}
+
+html.theme-day .infosnow-opaque-popup {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16) !important;
+  color: #0f172a !important;
+  opacity: 1 !important;
+}
+
+html.theme-day .infosnow-opaque-subpanel {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #1e293b !important;
+}
+
+html.theme-day .alpine-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(241, 245, 249, 0.85));
+}
+
+/* Root, Header, Footer & Modal Backdrops */
+html.theme-day .min-h-screen.bg-slate-950 {
+  background-color: #eef5fc !important;
+  color: #0f172a !important;
+}
+
+html.theme-day header.sticky {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.06);
+}
+
+html.theme-day footer {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+
+html.theme-day div.fixed.inset-0[class*="bg-slate-950"] {
+  background-color: rgba(15, 23, 42, 0.65) !important;
+}
+
+/* Dark Cards & Containers -> Crisp White / Ice Surfaces */
+html.theme-day [class*="bg-slate-900"]:not(svg):not([class*="bg-gradient-to-t"]) {
+  background-color: #ffffff !important;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+}
+
+html.theme-day [class*="bg-slate-950"]:not(.fixed):not(header):not(footer):not(.min-h-screen):not(svg):not([class*="bg-gradient-to-"]) {
+  background-color: #f1f5f9 !important;
+}
+
+html.theme-day [class*="bg-slate-800"]:not(.btn):not(svg) {
+  background-color: #e2e8f0 !important;
+}
+
+html.theme-day input[class*="bg-slate-950"],
+html.theme-day select[class*="bg-slate-950"],
+html.theme-day textarea[class*="bg-slate-950"],
+html.theme-day .input,
+html.theme-day .select,
+html.theme-day .textarea {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+html.theme-day input::placeholder,
+html.theme-day textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* Hero / Banner Gradients -> Bright Alpine Glacier Gradients */
+html.theme-day [class*="bg-gradient-to-r"][class*="from-slate-9"],
+html.theme-day [class*="bg-gradient-to-br"][class*="from-slate-9"] {
+  background-image: linear-gradient(135deg, #ffffff 0%, #f0f9ff 60%, #e0f2fe 100%) !important;
+}
+
+html.theme-day [class*="bg-gradient-to-r"][class*="from-slate-950"][class*="via-slate-950"] {
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.88) 60%, rgba(241, 245, 249, 0.74) 100%) !important;
+}
+
+html.theme-day [class*="bg-gradient-to-t"][class*="from-slate-950"] {
+  background-image: linear-gradient(to top, rgba(2, 6, 23, 0.82), transparent) !important;
+}
+
+html.theme-day [class*="bg-gradient-to-t"][class*="from-slate-950"] .text-white {
+  color: #ffffff !important;
+}
+
+/* Borders & Row Dividers */
+html.theme-day [class*="border-slate-800"],
+html.theme-day [class*="border-slate-700"],
+html.theme-day .border-slate-600 {
+  border-color: #cbd5e1 !important;
+}
+
+html.theme-day [class*="divide-slate-800"] > :not([hidden]) ~ :not([hidden]),
+html.theme-day [class*="divide-slate-700"] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #e2e8f0 !important;
+}
+
+/* Table Hover & Nav Hover */
+html.theme-day tr[class*="hover:bg-slate-800"]:hover,
+html.theme-day a[class*="hover:bg-slate-800"]:hover,
+html.theme-day button[class*="hover:bg-slate-800"]:hover {
+  background-color: #e0f2fe !important;
+  color: #0f172a !important;
+}
+
+html.theme-day [class*="hover:text-white"]:hover:not(.btn-error):not(.btn-primary):not(.bg-black *),
+html.theme-day [class*="hover:text-sky-"]:hover {
+  color: #0284c7 !important;
+}
+
+/* Text & Accent Typography Adaptation */
+html.theme-day .text-white:not(.btn-error):not(.btn-primary):not(.badge-error):not(.bg-rose-600):not(.bg-emerald-600):not(.bg-sky-600):not(.bg-amber-600):not([class*="bg-gradient-to-t"] *):not(.bg-black *) {
+  color: #0f172a !important;
+}
+
+html.theme-day .bg-clip-text.text-transparent {
+  background-image: linear-gradient(to right, #0369a1, #0e7490, #047857) !important;
+  color: transparent !important;
+}
+
+html.theme-day .text-slate-100,
+html.theme-day .text-slate-200 {
+  color: #1e293b !important;
+}
+
+html.theme-day .text-slate-300 {
+  color: #334155 !important;
+}
+
+html.theme-day .text-slate-400 {
+  color: #475569 !important;
+}
+
+html.theme-day .text-slate-500 {
+  color: #64748b !important;
+}
+
+html.theme-day .text-sky-100,
+html.theme-day .text-sky-200 {
+  color: #0369a1 !important;
+}
+
+html.theme-day .text-sky-300,
+html.theme-day .text-sky-400 {
+  color: #0284c7 !important;
+}
+
+html.theme-day .text-cyan-100,
+html.theme-day .text-cyan-200,
+html.theme-day .text-cyan-300,
+html.theme-day .text-cyan-400 {
+  color: #0e7490 !important;
+}
+
+html.theme-day .text-emerald-200,
+html.theme-day .text-emerald-300,
+html.theme-day .text-emerald-400 {
+  color: #047857 !important;
+}
+
+html.theme-day .text-amber-200,
+html.theme-day .text-amber-300,
+html.theme-day .text-amber-400 {
+  color: #b45309 !important;
+}
+
+html.theme-day .text-rose-200,
+html.theme-day .text-rose-300,
+html.theme-day .text-rose-400 {
+  color: #be123c !important;
+}
+
+html.theme-day .text-purple-200,
+html.theme-day .text-purple-300,
+html.theme-day .text-purple-400 {
+  color: #6d28d9 !important;
+}
+
+/* Badges & Ghost Buttons in Day Mode */
+html.theme-day .badge-ghost {
+  background-color: #f1f5f9 !important;
+  color: #334155 !important;
+  border-color: #cbd5e1 !important;
+}
+
+html.theme-day .badge-neutral {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html.theme-day .btn-ghost {
+  color: #334155 !important;
+}
+
+html.theme-day .btn-ghost:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+html.theme-day .btn-info.text-slate-950,
+html.theme-day .btn-success.text-slate-950,
+html.theme-day .btn-warning.text-slate-950 {
+  color: #0f172a !important;
+}

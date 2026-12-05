@@ -1,0 +1,80 @@
+{
+  "name": "infosnow",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/infosnow/src",
+  "tags": ["infosnow"],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/infosnow",
+        "browser": "apps/infosnow/src/main.ts",
+        "tsConfig": "apps/infosnow/tsconfig.app.json",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/infosnow/public"
+          }
+        ],
+        "styles": [
+          "apps/infosnow/src/styles.css"
+        ]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "5mb",
+              "maximumError": "8mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "24kb",
+              "maximumError": "48kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "configurations": {
+        "production": {
+          "buildTarget": "infosnow:build:production"
+        },
+        "development": {
+          "buildTarget": "infosnow:build:development"
+        }
+      },
+      "options": {
+        "port": 4201,
+        "host": "0.0.0.0"
+      }
+    },
+    "serve-static": {
+      "continuous": true,
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "infosnow:build",
+        "staticFilePath": "dist/apps/infosnow/browser",
+        "spa": true,
+        "port": 4201
+      }
+    }
+  }
+}

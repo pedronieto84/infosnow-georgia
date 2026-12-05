@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null &&
+             request.auth.token.email != null &&
+             request.auth.token.email.lower() == 'pedro.nieto.sanchez@gmail.com';
+    }
+
+    // Opiniones de pistas y estaciones: lectura pública, escritura usuarios autenticados
+    match /infosnow_reviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if isAdmin() || (request.auth != null && resource.data.userUid == request.auth.uid);
+    }
+
+    // Tracking de analítica (visitas diarias, páginas vistas, tiempos de permanencia — incluyendo visitantes sin login)
+    match /infosnow_sessions/{docId} {
+      allow read, create, update: if true;
+      allow delete: if isAdmin();
+    }
+
+    match /infosnow_pageviews/{docId} {
+      allow read, create, update: if true;
+      allow delete: if isAdmin();
+    }
+
+    match /infosnow_daily_metrics/{docId} {
+      allow read, create, update: if true;
+      allow delete: if isAdmin();
+    }
+
+    // Snapshots diarios de nieve, pistas y meteo (escritos por Cloud Functions, lectura pública)
+    match /infosnow_daily_snapshots/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /infosnow_live_state/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Catálogo / estado personalizado administrado por el admin
+    match /{document=**} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

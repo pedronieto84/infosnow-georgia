@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "infosnow-georgia",
+    "infosnow": "infosnow-georgia"
+  }
+}
