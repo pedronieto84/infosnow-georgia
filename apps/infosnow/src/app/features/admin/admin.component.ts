@@ -53,13 +53,13 @@ Chart.register(...registerables);
               <span
                 class="badge badge-xs font-mono font-bold shrink-0 whitespace-nowrap"
                 [ngClass]="tracker.firestoreSyncOk() ? 'badge-success' : 'badge-ghost border-slate-700 text-slate-300'">
-                {{ tracker.firestoreSyncOk() ? '🟢 Firestore Tracking Anónimo Activo' : '💾 Modo Respaldo Local' }}
+                {{ tracker.firestoreSyncOk() ? '🟢 Sincronización en Vivo Activa' : '💾 Modo Respaldo Local' }}
               </span>
               <app-data-origin-info
                 originType="real"
                 [showTag]="true"
                 title="Modo Datos Reales en Vivo"
-                source="Mostrando eventos reales capturados por AnalyticsTrackerService (NavigationEnd + salida/sincronización manual) en localStorage, Firestore (infosnow_pageviews) y Firebase Analytics.">
+                source="Mostrando eventos reales de navegación y tiempos de permanencia registrados en vivo.">
               </app-data-origin-info>
             </div>
             <h1 class="text-2xl sm:text-3xl font-black text-white">
@@ -83,7 +83,7 @@ Chart.register(...registerables);
             </button>
 
             <button type="button" (click)="syncAllAdmin()" class="btn btn-sm btn-outline btn-warning font-bold shrink-0 whitespace-nowrap">
-              ↻ Sincronizar Firestore
+              ↻ Sincronizar Datos
             </button>
           </div>
         </section>
@@ -309,7 +309,7 @@ Chart.register(...registerables);
                     <th>Edad / Sexo</th>
                     <th>Nacionalidad</th>
                     <th>Idiomas</th>
-                    <th>Media Storage</th>
+                    <th>Fotos / Vídeos</th>
                     <th>Busca Conocer</th>
                     <th>Origen</th>
                   </tr>
@@ -521,7 +521,7 @@ Chart.register(...registerables);
                 originType="real"
                 [showTag]="true"
                 title="Acumulado del Periodo"
-                source="Suma exclusiva de días reales trackeados en navegador/Firestore.">
+                source="Suma exclusiva de días reales registrados en la plataforma.">
               </app-data-origin-info>
             </div>
             <div class="text-2xl font-black text-sky-300 font-mono">{{ totalUsers14d() }}</div>

@@ -364,7 +364,7 @@ function buildBackgroundSnowflakes(count = 44): BackgroundSnowflake[] {
           <div class="space-y-1">
             <div class="font-extrabold text-white flex items-center gap-2 flex-wrap">
               <span>InfoSnow Georgia</span>
-              <span class="badge badge-xs badge-info font-mono shrink-0 whitespace-nowrap">Firebase Hosting · Firestore · Storage · Auth</span>
+              <span class="badge badge-xs badge-info font-mono shrink-0 whitespace-nowrap">Portal Oficial · 5 Estaciones del Cáucaso</span>
             </div>
             <p class="text-[11px] text-slate-400">
               Catálogo oficial extraído de Mountain Trails Agency (<a href="https://mta.ski" target="_blank" rel="noopener" class="text-sky-400 hover:underline">mta.ski</a>):

@@ -117,7 +117,7 @@ export class AuthService {
       this.handlePostLogin(user);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      this.authError.set(`No se pudo iniciar sesión en Firebase Auth: ${msg}`);
+      this.authError.set(`No se pudo iniciar sesión: ${msg}`);
     } finally {
       this.authLoading.set(false);
     }
@@ -145,7 +145,7 @@ export class AuthService {
       this.handlePostLogin(user);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      this.authError.set(`Error al registrar cuenta en Firebase: ${msg}`);
+      this.authError.set(`Error al registrar la cuenta: ${msg}`);
     } finally {
       this.authLoading.set(false);
     }

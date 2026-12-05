@@ -23,7 +23,7 @@ import { SortState, sortAndFilterRows, sortIndicator, toggleSortState } from '..
               originType="real"
               [showTag]="true"
               title="Partes de Usuarios por Pista"
-              source="Opiniones guardadas en Firebase Firestore (colección infosnow_reviews) con timestamp exacto y fotos en Firebase Storage."
+              source="Opiniones publicadas por esquiadores registrados con fecha, hora exacta y fotografías de pista."
               caveat="Incluye partes de muestra iniciales etiquetados y todas las reseñas reales publicadas por usuarios autenticados.">
             </app-data-origin-info>
           </div>
@@ -54,7 +54,7 @@ import { SortState, sortAndFilterRows, sortIndicator, toggleSortState } from '..
               Inicia sesión con tu cuenta para habilitar este formulario, valorar cualquier pista de las 5 estaciones y subir fotos.
             </p>
             <button type="button" (click)="auth.openLoginModal()" class="btn btn-sm btn-info text-slate-950 font-bold w-full">
-              Abrir Login Firebase
+              Iniciar Sesión
             </button>
           </div>
 
@@ -125,7 +125,7 @@ import { SortState, sortAndFilterRows, sortIndicator, toggleSortState } from '..
             </div>
 
             <div>
-              <label class="block text-[11px] font-bold text-slate-300 mb-1">Foto opcional (Firebase Storage)</label>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">Foto opcional de la pista</label>
               <input type="file" accept="image/*" (change)="onFile($event)" class="file-input file-input-xs file-input-bordered w-full bg-slate-950 border-slate-700 text-slate-300" />
             </div>
 

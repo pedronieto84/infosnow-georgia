@@ -108,7 +108,7 @@ interface CalendarGridDay {
         <div class="space-y-2">
           <h2 class="text-2xl font-black text-white">Inicia Sesión con Google para Acceder a Comunidad</h2>
           <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
-            Para proteger la privacidad de los perfiles, publicar fotos/vídeos en Firebase Storage, apuntarte a puntos de encuentro y abrir chats privados 1 a 1, es obligatorio iniciar sesión con tu cuenta de Google.
+            Para proteger la privacidad de los perfiles, compartir fotos y vídeos, apuntarte a puntos de encuentro y abrir chats privados 1 a 1, es obligatorio iniciar sesión con tu cuenta de Google.
           </p>
         </div>
 
@@ -591,10 +591,10 @@ interface CalendarGridDay {
           <div class="lg:col-span-7 rounded-3xl border border-sky-500/30 bg-slate-900/90 p-5 sm:p-6 space-y-5 shadow-xl">
             <div class="flex items-center justify-between gap-3 flex-wrap border-b border-slate-800 pb-4">
               <div>
-                <span class="badge badge-xs badge-info font-mono font-bold mb-1">FIREBASE STORAGE + FIRESTORE</span>
+                <span class="badge badge-xs badge-info font-mono font-bold mb-1">PERFIL DE ESQUIADOR</span>
                 <h2 class="text-xl font-black text-white">👤 Publicar / Editar Mi Perfil Tinder de Esquiador</h2>
                 <p class="text-xs text-slate-400">
-                  Sube fotos y vídeos (almacenados en Firebase Storage), indica tu nacionalidad, idiomas y qué tipo de personas quieres conocer.
+                  Sube tus fotos y vídeos en pista, indica tu nacionalidad, idiomas y qué tipo de compañeros de esquí quieres conocer.
                 </p>
               </div>
             </div>
@@ -711,10 +711,10 @@ interface CalendarGridDay {
               <div class="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-3">
                 <div class="flex items-center justify-between flex-wrap gap-2">
                   <h3 class="text-xs font-black uppercase tracking-wider text-sky-300">
-                    📸 Fotos y 🎬 Vídeos (Guardados en Firebase Storage)
+                    📸 Fotos y 🎬 Vídeos de tu Perfil
                   </h3>
                   <span *ngIf="mediaUploading()" class="badge badge-xs badge-warning animate-pulse">
-                    Subiendo a Storage...
+                    Subiendo archivos...
                   </span>
                 </div>
 
@@ -2301,7 +2301,7 @@ export class ComunidadComponent {
         uploaded.push(url);
       }
       this.profilePhotos.set([...this.profilePhotos(), ...uploaded]);
-      this.showFeedback(`📸 ${uploaded.length} foto(s) guardada(s) correctamente en Firebase Storage.`);
+      this.showFeedback(`📸 ${uploaded.length} foto(s) subida(s) correctamente.`);
     } finally {
       this.mediaUploading.set(false);
       input.value = '';
@@ -2320,7 +2320,7 @@ export class ComunidadComponent {
         ...this.profileVideos(),
         { url, title: file.name, kind: 'mp4' },
       ]);
-      this.showFeedback(`🎬 Vídeo "${file.name}" guardado correctamente en Firebase Storage.`);
+      this.showFeedback(`🎬 Vídeo "${file.name}" subido correctamente.`);
     } finally {
       this.mediaUploading.set(false);
       input.value = '';

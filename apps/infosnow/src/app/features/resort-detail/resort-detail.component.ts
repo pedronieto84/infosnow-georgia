@@ -464,7 +464,7 @@ type ResortTab =
                   originType="real"
                   [showTag]="true"
                   title="Previsión 14 Días Open-Meteo"
-                  source="Consultada directamente cada día en Open-Meteo (forecast_days=14) para cota base y cota cima; persistida también por nuestra rutina diaria Firebase Cloud Functions."
+                  source="Consultada directamente cada día en Open-Meteo (forecast_days=14) para las cotas base y cima oficiales de la estación."
                   caveat="Haz clic en cualquiera de los 14 días para inspeccionar su detalle hora a hora abajo.">
                 </app-data-origin-info>
               </h2>
@@ -1025,7 +1025,7 @@ type ResortTab =
       </ng-container>
 
       <!-- ======================================================================= -->
-      <!-- TAB 7: OPINIONES DE USUARIOS POR PISTA (CON FIREBASE AUTH + TIMESTAMP)  -->
+      <!-- TAB 7: OPINIONES DE USUARIOS POR PISTA -->
       <!-- ======================================================================= -->
       <ng-container *ngIf="activeTab() === 'opiniones'">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -1038,7 +1038,7 @@ type ResortTab =
 
             <div *ngIf="!auth.isAuthenticated()" class="rounded-xl bg-slate-950 border border-sky-500/40 p-4 space-y-3">
               <p class="text-xs text-slate-300 leading-relaxed">
-                Para publicar opiniones reales sobre las pistas (guardando autor, pista y hora exacta en Firebase Firestore), inicia sesión arriba a la derecha.
+                Para publicar opiniones reales sobre las pistas con tu nombre, pista valorada y hora exacta, inicia sesión arriba a la derecha.
               </p>
               <button type="button" (click)="auth.openLoginModal()" class="btn btn-sm btn-info text-slate-950 font-extrabold w-full">
                 🔐 Iniciar Sesión para Opinar
@@ -1101,7 +1101,7 @@ type ResortTab =
               </div>
 
               <div>
-                <label class="block text-[11px] font-bold text-slate-300 mb-1">Foto opcional de la pista (Firebase Storage)</label>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Foto opcional de la pista</label>
                 <input
                   type="file"
                   accept="image/*"
@@ -1117,7 +1117,7 @@ type ResortTab =
                 type="submit"
                 [disabled]="reviewsSvc.submitting() || !reviewComment.trim()"
                 class="btn btn-sm btn-success text-slate-950 font-extrabold w-full">
-                {{ reviewsSvc.submitting() ? 'Guardando en Firebase...' : 'Publicar Opinión con Timestamp' }}
+                {{ reviewsSvc.submitting() ? 'Publicando...' : 'Publicar Opinión' }}
               </button>
             </form>
           </div>

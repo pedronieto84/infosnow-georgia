@@ -34,7 +34,7 @@ function createEmptyWeather(resort: ResortProfile): ResortLiveWeather {
     resortSlug: resort.slug,
     fetchedAtIso: '',
     isLiveApi: false,
-    dataSourceLabel: 'Cargando Open-Meteo (14 días) y Firestore...',
+    dataSourceLabel: 'Cargando previsión Open-Meteo (14 días)...',
     currentTempBaseC: 0,
     currentTempTopC: 0,
     currentHumidityPct: 0,
